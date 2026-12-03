@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPJASA — Paket &amp; Aktivasi Mitra</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CUSTOM PROPERTIES
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-soft-blue: #eef4ff;
+      --bg-navy: #0b162c;
+      --bg-navy-soft: #132342;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-yellow: #fde047;
+      --border-light: #dbeafe;
+      --border-card: #e2e8f0;
+      --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.07);
+      --shadow-form: 0 20px 44px rgba(11, 22, 44, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER BAR (SIPJASA MITRA ONLY)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .top-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #1a66ff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .brand-name span {
+      color: #1a66ff;
+    }
+
+    .role-pill {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 20px;
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. TWO-COLUMN TRIPWIRE MAIN LAYOUT
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pill-dark {
+      display: inline-block;
+      width: fit-content;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 3.9vw, 42px);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--bg-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .highlight-yellow {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      padding: 0 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. PARTNER VALUE CARDS & CONCISE 4-STEP GUIDE
+       ========================================================================== */
+    .benefits-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .benefit-tag {
+      flex-shrink: 0;
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--border-light);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      margin-top: 2px;
+    }
+
+    .benefit-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bg-navy);
+      margin-bottom: 3px;
+    }
+
+    .benefit-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .guide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      background: var(--bg-soft-blue);
+      color: var(--accent-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .guide-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      margin-bottom: 4px;
+    }
+
+    .guide-intro {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-row strong {
+      display: block;
+      font-size: 14px;
+      color: var(--bg-navy);
+      margin-bottom: 2px;
+    }
+
+    .step-row span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. RIGHT PACKAGE SELECTOR & ACTIVATION CARD
+       ========================================================================== */
+    .package-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-form);
+      border: 1px solid var(--border-card);
+      position: sticky;
+      top: 84px;
+    }
+
+    .package-card-top {
+      background: var(--bg-navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .package-card-top span:first-child {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .save-pill {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .package-card-body {
+      padding: 24px;
+    }
+
+    .package-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      margin-bottom: 4px;
+    }
+
+    .package-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tier-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-btn strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--bg-navy);
+    }
+
+    .tier-btn span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tier-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .tier-btn.active strong,
+    .tier-btn.active span {
+      color: #ffffff;
+    }
+
+    .selected-box {
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .selected-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selected-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .strike-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .selected-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selected-title-row h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .tier-price-badge {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .btn-activate {
+      width: 100%;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-activate:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       7. PARTNER ACTIVATION MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 22, 44, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-form);
+      border: 1px solid var(--border-card);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--bg-navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .modal-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--bg-navy);
+      font-size: 13px;
+    }
+
+    .modal-feedback.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .package-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .role-pill {
+        font-size: 12px;
+        padding: 6px 16px;
+      }
+
+      .tier-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Brand & Partner Role Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand-info">
+        <div class="brand-icon">S</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">SIP<span>Jasa</span></span>
+        </div>
+      </a>
+      <span class="role-pill">Khusus Mitra</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <main class="main-grid">
+      <!-- Left Column: Hero Offer, Value Cards & Concise 4-Step Guide -->
+      <section class="left-column">
+        <span class="pill-dark">DAFTAR GRATIS • PROMO TAMBAH LAYANAN</span>
+
+        <h1 class="hero-title">
+          Gabung Mitra SIPJASA Gratis! Tambah Kategori Jasa <span class="highlight-yellow">Mulai Rp 29.000!</span>
+        </h1>
+
+        <p class="hero-desc">
+          Pendaftaran awal gratis untuk 1 keahlian utama. Perluas peluang order dengan aktivasi slot layanan tambahan harga promo.
+        </p>
+
+        <div class="benefits-stack">
+          <div class="benefit-item">
+            <span class="benefit-tag">Rp 0</span>
+            <div>
+              <h3>Daftar Awal 100% Gratis</h3>
+              <p>Langsung aktif dengan 1 layanan dasar, bayar hanya saat ingin menambah kategori keahlian.</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <span class="benefit-tag">RADIUS</span>
+            <div>
+              <h3>Order Sesuai Radius Terdekat</h3>
+              <p>Sistem mencocokkan pelanggan di sekitar kecamatan Anda tanpa potongan bulanan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-badge">Panduan Praktis</span>
+          <h2>Cara Penggunaan Paket Layanan Mitra SIPJASA</h2>
+          <p class="guide-intro">Ikuti 4 langkah singkat berikut untuk mulai dan menambah kategori jasa:</p>
+
+          <ol class="steps-list">
+            <li class="step-row">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Daftar Gratis &amp; Lengkapi Profil</strong>
+                <span>Buat akun mitra dan pilih 1 kategori keahlian awal (AC, kebersihan, pipa, atau tukang).</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Pilih Paket Sesuai Kebutuhan</strong>
+                <span>Gunakan Akun Dasar gratis, atau aktifkan paket +1 Layanan / All-in Jasa untuk memperluas kategori.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Atur Tarif &amp; Slot Jadwal</strong>
+                <span>Tentukan daftar layanan, harga, serta hari dan jam kerja sesuai kapasitas harian Anda.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Terima &amp; Pantau Pesanan</strong>
+                <span>Konfirmasi order pelanggan di area terdekat lalu perbarui status hingga pekerjaan selesai.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Package Selector & Activation Card -->
+      <aside class="package-card">
+        <div class="package-card-top">
+          <span>Aktivasi Slot Layanan</span>
+          <span class="save-pill">HEMAT HINGGA 65%</span>
+        </div>
+
+        <div class="package-card-body">
+          <h2 class="package-heading">Pilih Paket Tambah Layanan Mitra</h2>
+          <p class="package-sub">Klik paket untuk melihat rincian slot &amp; harga aktivasi.</p>
+
+          <div class="tier-tabs" role="tablist" aria-label="Pilihan Paket Mitra">
+            <button type="button" class="tier-btn active" data-tier="dasar" role="tab" aria-selected="true">
+              <strong>Akun Dasar</strong>
+              <span>Gratis</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="plus1" role="tab" aria-selected="false">
+              <strong>+1 Layanan</strong>
+              <span>Rp 29.000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="allin" role="tab" aria-selected="false">
+              <strong>All-in Jasa</strong>
+              <span>Rp 59.000</span>
+            </button>
+          </div>
+
+          <div class="selected-box">
+            <div class="selected-meta">
+              <span class="selected-tag" id="tierTag">Paket Dasar • Pendaftaran Awal</span>
+              <span class="strike-price" id="tierStrike">Biaya Daftar: Rp 50.000</span>
+            </div>
+            <div class="selected-title-row">
+              <h3 id="tierTitle">Daftar Mitra + 1 Layanan</h3>
+              <span class="tier-price-badge" id="tierPrice">GRATIS (Rp 0)</span>
+            </div>
+            <ul class="feature-list" id="tierFeatures">
+              <li>Aktifkan 1 kategori jasa utama (AC / Kebersihan / Pipa / Tukang).</li>
+              <li>Verifikasi KTP cepat &amp; langsung siap terima order area terdekat.</li>
+              <li>Tanpa biaya pendaftaran maupun potongan bulanan.</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-activate" id="openActivateModal">
+            Daftar Gratis Sekarang &rarr;
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Partner Activation Modal -->
+  <div class="modal-backdrop" id="activateModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modalTitle">Aktivasi Mitra SIPJASA</h3>
+        <button type="button" class="btn-close" id="closeActivateModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-desc" id="modalSubtitle">
+        Lengkapi data singkat di bawah untuk memulai pendaftaran mitra SIPJASA.
+      </p>
+
+      <form id="mitraActivateForm">
+        <div class="form-group">
+          <label class="form-label" for="namaMitra">Nama Lengkap / Nama Usaha <span>*</span></label>
+          <input type="text" id="namaMitra" class="form-control" placeholder="Contoh: Budi Teknik / Raka Service" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="waMitra">Nomor WhatsApp Aktif <span>*</span></label>
+          <input type="text" id="waMitra" class="form-control" placeholder="Contoh: 0812xxxxxxxx" required />
+        </div>
+        <button type="submit" class="btn-activate">Konfirmasi Paket Mitra</button>
+      </form>
+
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Escapes special HTML characters before injecting dynamic values into the DOM.
+     */
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const tierData = {
+      dasar: {
+        tag: "Paket Dasar • Pendaftaran Awal",
+        strike: "Biaya Daftar: Rp 50.000",
+        title: "Daftar Mitra + 1 Layanan",
+        price: "GRATIS (Rp 0)",
+        cta: "Daftar Gratis Sekarang \u2192",
+        features: [
+          "Aktifkan 1 kategori jasa utama (AC / Kebersihan / Pipa / Tukang).",
+          "Verifikasi KTP cepat & langsung siap terima order area terdekat.",
+          "Tanpa biaya pendaftaran maupun potongan bulanan."
+        ]
+      },
+      plus1: {
+        tag: "Paket Promo • Tambah 1 Kategori",
+        strike: "Normal: Rp 59.000",
+        title: "Akun Mitra + 1 Layanan Tambahan",
+        price: "Rp 29.000",
+        cta: "Aktifkan Paket +1 Layanan \u2192",
+        features: [
+          "Tambah 1 slot kategori jasa baru di profil mitra yang sudah aktif.",
+          "Kelola jadwal & tarif terpisah untuk setiap kategori layanan.",
+          "Jangkau lebih banyak permintaan pelanggan di area sekitar."
+        ]
+      },
+      allin: {
+        tag: "Paket Lengkap • Multi Kategori Jasa",
+        strike: "Normal: Rp 149.000",
+        title: "All-in Jasa (Semua Kategori Utama)",
+        price: "Rp 59.000",
+        cta: "Aktifkan Paket All-in Jasa \u2192",
+        features: [
+          "Buka akses multi kategori jasa (Service AC, Kebersihan, Pipa, Pertukangan).",
+          "Atur slot waktu fleksibel sesuai ketersediaan tim atau teknisi Anda.",
+          "Solusi hemat untuk memperluas peluang pesanan rumah tangga."
+        ]
+      }
+    };
+
+    let currentTierKey = "dasar";
+    const tierButtons = document.querySelectorAll(".tier-btn");
+    const tierTag = document.getElementById("tierTag");
+    const tierStrike = document.getElementById("tierStrike");
+    const tierTitle = document.getElementById("tierTitle");
+    const tierPrice = document.getElementById("tierPrice");
+    const tierFeatures = document.getElementById("tierFeatures");
+    const openActivateModalBtn = document.getElementById("openActivateModal");
+
+    /**
+     * Renders the selected package tier details and updates active tab state.
+     */
+    function renderTier(key) {
+      currentTierKey = key in tierData ? key : "dasar";
+      const item = tierData[currentTierKey];
+
+      tierButtons.forEach(function (btn) {
+        const isActive = btn.dataset.tier === currentTierKey;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      tierTag.textContent = item.tag;
+      tierStrike.textContent = item.strike;
+      tierTitle.textContent = item.title;
+      tierPrice.textContent = item.price;
+      openActivateModalBtn.textContent = item.cta;
+      tierFeatures.innerHTML = item.features
+        .map(function (feat) {
+          return "<li>" + escapeHtml(feat) + "</li>";
+        })
+        .join("");
+    }
+
+    tierButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderTier(btn.dataset.tier);
+      });
+    });
+
+    // Activation modal controls and submission handler
+    const activateModal = document.getElementById("activateModal");
+    const closeActivateModal = document.getElementById("closeActivateModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const mitraActivateForm = document.getElementById("mitraActivateForm");
+    const modalFeedback = document.getElementById("modalFeedback");
+
+    function closeModal() {
+      activateModal.classList.remove("open");
+      activateModal.setAttribute("aria-hidden", "true");
+    }
+
+    openActivateModalBtn.addEventListener("click", function () {
+      const selected = tierData[currentTierKey];
+      modalTitle.textContent = "Aktivasi — " + selected.title;
+      modalSubtitle.textContent =
+        "Paket terpilih: " + selected.title + " (" + selected.price + "). Isi data singkat di bawah ini.";
+      modalFeedback.classList.remove("active");
+      modalFeedback.innerHTML = "";
+      activateModal.classList.add("open");
+      activateModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeActivateModal.addEventListener("click", closeModal);
+
+    activateModal.addEventListener("click", function (event) {
+      if (event.target === activateModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && activateModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    mitraActivateForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nama = document.getElementById("namaMitra").value.trim();
+      const wa = document.getElementById("waMitra").value.trim();
+      const selected = tierData[currentTierKey];
+
+      if (!nama || !wa) {
+        return;
+      }
+
+      modalFeedback.innerHTML =
+        "<strong>Pengajuan Paket Tercatat!</strong><br />" +
+        "Mitra: " + escapeHtml(nama) + " (" + escapeHtml(wa) + ")<br />" +
+        "Paket: " + escapeHtml(selected.title) + " — " + escapeHtml(selected.price) + ".";
+      modalFeedback.classList.add("active");
+    });
+  </script>
+</body>
+</html>

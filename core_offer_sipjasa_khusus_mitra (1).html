@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPJasa — Core Offer Khusus Mitra</title>
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure SIPJasa theme tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brandNavy: '#0f172a',
+            brandBlue: '#1a66ff',
+            brandYellow: '#facc15',
+            brandGreen: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#f4f8ff] via-white to-[#f8fafc] text-brandNavy font-sans antialiased selection:bg-brandYellow selection:text-brandNavy">
+
+  <!-- Top Navbar Khusus Mitra -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a href="#" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold text-lg shadow-xs">
+            S
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold text-lg tracking-tight text-brandNavy">SIP<span class="text-brandBlue">Jasa</span></span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Core Offer Mitra" class="hidden md:flex items-center gap-4 border-l border-slate-200 pl-4">
+          <a href="#tentang-layanan" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-brandBlue transition whitespace-nowrap">
+            Tentang Layanan
+          </a>
+          <a href="#fitur-utama" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-brandBlue transition whitespace-nowrap">
+            Fitur Utama
+          </a>
+          <a href="#target" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-brandBlue transition whitespace-nowrap">
+            Target
+          </a>
+          <a href="#manfaat" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-brandBlue transition whitespace-nowrap">
+            Manfaat
+          </a>
+        </nav>
+      </div>
+
+      <span class="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-brandNavy text-white shadow-xs shrink-0">
+        Khusus Mitra
+      </span>
+    </div>
+  </header>
+
+  <!-- Hero Section 2 Kolom Khusus Mitra -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+      <!-- Sisi Kiri -->
+      <div class="lg:col-span-7 space-y-5">
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brandNavy leading-[1.16] tracking-tight">
+          Kelola Keahlian, Tarif &amp; Jadwal Kerja Lebih Rapi di
+          <span class="block mt-1.5 bg-gradient-to-r from-[#facc15] via-[#fde047] to-[#fef08a] text-brandNavy px-3.5 py-1 rounded-xl w-fit shadow-2xs">
+            SIPJasa
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+          Terhubung dengan pemilik rumah yang membutuhkan <strong class="text-brandNavy">Cuci AC Split, General Cleaning, Perbaikan Pipa &amp; Kran Bocor, serta Perawatan Taman</strong> dengan alur kerja jelas dan jadwal teratur.
+        </p>
+
+        <!-- 4 Pill Kategori Layanan Inti Mitra -->
+        <div id="partnerCorePills" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-w-xl"></div>
+
+        <!-- Tombol Aksi Skema Kemitraan -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#tentang-layanan" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition">
+            Tentang Layanan Mitra
+          </a>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Kartu Standar Kerja Mitra -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border-2 border-brandNavy bg-white p-5 sm:p-6 shadow-xl shadow-slate-900/5 space-y-4">
+          <div class="rounded-xl bg-[#eef4ff] border border-blue-100 p-4 space-y-1.5">
+            <div class="text-[11px] font-extrabold tracking-wider text-brandBlue uppercase">
+              STANDAR OPERASIONAL MITRA
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-brandNavy leading-snug">
+              Profil Terverifikasi &amp; Kesepakatan Sejak Awal
+            </h2>
+            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              Setiap pesanan berjalan dengan rincian cakupan kerja, konfirmasi biaya tambahan sebelum pengerjaan, serta pembaruan progres hingga selesai.
+            </p>
+          </div>
+
+          <div id="partnerCorePoints" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bagian Terpisah: Tentang Layanan, Fitur Utama, Target & Manfaat -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 space-y-10 border-t border-slate-200/70">
+    <section id="tentang-layanan" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-2">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[10px] font-extrabold uppercase tracking-wider">
+        TENTANG LAYANAN
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-brandNavy tracking-tight">
+        Tentang Layanan
+      </h2>
+      <p id="aboutServiceText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+    </section>
+
+    <section id="fitur-utama" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-2">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[10px] font-extrabold uppercase tracking-wider">
+        FITUR UTAMA
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-brandNavy tracking-tight">
+        Fitur Utama
+      </h2>
+      <p id="mainFeaturesText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+    </section>
+
+    <section id="target" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-2">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[10px] font-extrabold uppercase tracking-wider">
+        TARGET
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-brandNavy tracking-tight">
+        Target
+      </h2>
+      <p id="targetAudienceText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+    </section>
+
+    <section id="manfaat" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-2">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[10px] font-extrabold uppercase tracking-wider">
+        MANFAAT
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-brandNavy tracking-tight">
+        Manfaat
+      </h2>
+      <p id="benefitsText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+    </section>
+  </div>
+
+  <!-- Footer Khusus Mitra SIPJasa -->
+  <footer class="bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-brandBlue text-white font-extrabold text-sm flex items-center justify-center">S</span>
+          <span class="font-extrabold text-base tracking-tight text-brandNavy">SIP<span class="text-brandBlue">Jasa</span></span>
+          <span class="text-xs font-semibold text-slate-500">• Khusus Mitra</span>
+        </div>
+        <p class="text-xs text-slate-500">
+          Hubungkan keahlian jasa rumah tangga dengan pelanggan secara terverifikasi dan terjadwal.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-600">
+        <a href="#tentang-layanan" class="hover:text-brandBlue transition">Tentang Layanan</a>
+        <a href="#fitur-utama" class="hover:text-brandBlue transition">Fitur Utama</a>
+        <a href="#target" class="hover:text-brandBlue transition">Target</a>
+        <a href="#manfaat" class="hover:text-brandBlue transition">Manfaat</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pengajuan Profil Mitra -->
+  <div id="partnerCoreModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" aria-hidden="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4 relative">
+      <button type="button" onclick="closePartnerCoreModal()" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">
+        ✕
+      </button>
+
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[11px] font-extrabold uppercase">
+          Aktivasi Layanan Mitra SIPJasa
+        </span>
+        <h3 id="coreModalTitle" class="text-xl font-extrabold text-brandNavy mt-1.5">
+          Ringkasan Core Offer Mitra
+        </h3>
+        <p id="coreModalRate" class="text-sm font-bold text-brandBlue mt-0.5">
+          Kemitraan Terverifikasi SIPJasa
+        </p>
+      </div>
+
+      <form id="partnerCoreForm" onsubmit="submitPartnerCoreForm(event)" class="space-y-3">
+        <div>
+          <label for="corePartnerName" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap / Nama Usaha</label>
+          <input id="corePartnerName" type="text" required placeholder="Masukkan nama atau nama usaha Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brandBlue" />
+        </div>
+        <div>
+          <label for="corePartnerWa" class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif</label>
+          <input id="corePartnerWa" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brandBlue" />
+        </div>
+        <div>
+          <label for="corePartnerArea" class="block text-xs font-bold text-slate-700 mb-1">Area &amp; Slot Jadwal Operasional</label>
+          <input id="corePartnerArea" type="text" required placeholder="Contoh: Bandung — Senin–Sabtu (08.00–17.00)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brandBlue" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
+          Simpan Keahlian Mitra
+        </button>
+      </form>
+
+      <div id="partnerCoreSuccess" class="hidden text-center py-4 space-y-2">
+        <div class="w-11 h-11 rounded-full bg-emerald-100 text-brandGreen flex items-center justify-center mx-auto text-lg font-extrabold">
+          ✓
+        </div>
+        <h4 class="font-extrabold text-brandNavy text-lg">Profil Layanan Mitra Tercatat!</h4>
+        <p id="partnerCoreSuccessDetail" class="text-xs text-slate-600 leading-relaxed">
+          Data layanan dan jadwal Anda telah dicatat untuk proses verifikasi Admin SIPJasa.
+        </p>
+        <button type="button" onclick="closePartnerCoreModal()" class="mt-2 px-5 py-2 rounded-xl bg-brandNavy text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Escapes special HTML characters before rendering dynamic strings into HTML.
+     */
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Core Offer data for Mitra aligned with SIPJasa partner workflow
+    const partnerCoreOffer = {
+      categories: [
+        'Cuci AC Split',
+        'General Cleaning',
+        'Perbaikan Pipa & Kran Bocor',
+        'Perawatan Taman'
+      ],
+      aboutService:
+        'Layanan inti kemitraan SIPJasa yang menghubungkan penyedia jasa rumah tangga dengan pemilik rumah untuk pekerjaan rutin maupun perbaikan secara jelas dan terstruktur.',
+      mainFeatures:
+        'Profil terverifikasi Admin, pengaturan jenis layanan, acuan tarif dasar, slot jadwal kerja, kesepakatan biaya tambahan sejak awal, serta pembaruan progres pesanan.',
+      target:
+        'Teknisi servis AC, tenaga kebersihan rumah tangga, tukang perbaikan pipa/kran, serta penyedia jasa perawatan taman yang ingin menata jadwal dan jangkauan kerja.',
+      benefits:
+        'Jadwal kerja lebih tertata, komunikasi cakupan kerja dan biaya tambahan lebih jelas sebelum pengerjaan, serta peluang repeat order dari pelanggan.',
+      standards: [
+        {
+          title: 'Verifikasi Profil Admin:',
+          desc: 'Identitas dan data usaha diperiksa agar profil mitra dipercaya pelanggan.'
+        },
+        {
+          title: 'Jadwal & Tarif Teratur:',
+          desc: 'Atur layanan, acuan tarif dasar, dan jam kerja sesuai kapasitas Anda.'
+        },
+        {
+          title: 'Transparan & Repeat Order:',
+          desc: 'Sepakati biaya tambahan sejak awal, perbarui progres, dan bangun repeat order.'
+        }
+      ]
+    };
+
+    /**
+     * Renders the partner core offer category pills, overview blocks, and operational standards.
+     */
+    function renderPartnerCorePage() {
+      try {
+        document.getElementById('partnerCorePills').innerHTML = partnerCoreOffer.categories
+          .map(function (cat) {
+            return (
+              '<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-xs font-bold text-brandNavy">' +
+              '<span class="w-2 h-2 rounded-full bg-brandBlue shrink-0"></span>' +
+              '<span class="truncate">' + escapeHtml(cat) + '</span>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        document.getElementById('aboutServiceText').textContent = partnerCoreOffer.aboutService;
+        document.getElementById('mainFeaturesText').textContent = partnerCoreOffer.mainFeatures;
+        document.getElementById('targetAudienceText').textContent = partnerCoreOffer.target;
+        document.getElementById('benefitsText').textContent = partnerCoreOffer.benefits;
+
+        document.getElementById('partnerCorePoints').innerHTML = partnerCoreOffer.standards
+          .map(function (item) {
+            return (
+              '<div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200/80">' +
+              '<svg class="w-4 h-4 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' +
+              '</svg>' +
+              '<p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">' +
+              '<strong class="text-brandNavy">' + escapeHtml(item.title) + '</strong> ' + escapeHtml(item.desc) +
+              '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+      } catch (err) {
+        console.error('Gagal merender Core Offer Mitra:', err);
+      }
+    }
+
+    function openPartnerCoreModal() {
+      document.getElementById('coreModalTitle').textContent = 'Ringkasan Core Offer Mitra';
+      document.getElementById('coreModalRate').textContent = 'Kemitraan Terverifikasi SIPJasa';
+
+      document.getElementById('partnerCoreForm').classList.remove('hidden');
+      document.getElementById('partnerCoreSuccess').classList.add('hidden');
+      document.getElementById('partnerCoreForm').reset();
+
+      const modal = document.getElementById('partnerCoreModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePartnerCoreModal() {
+      const modal = document.getElementById('partnerCoreModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function submitPartnerCoreForm(event) {
+      event.preventDefault();
+      try {
+        const nama = document.getElementById('corePartnerName').value.trim();
+        const wa = document.getElementById('corePartnerWa').value.trim();
+        const area = document.getElementById('corePartnerArea').value.trim();
+
+        if (!nama || !wa || !area) {
+          return;
+        }
+
+        document.getElementById('partnerCoreForm').classList.add('hidden');
+        document.getElementById('partnerCoreSuccess').classList.remove('hidden');
+        document.getElementById('partnerCoreSuccessDetail').innerHTML =
+          'Mitra: <strong>' + escapeHtml(nama) + '</strong> • ' + escapeHtml(area) + '<br />' +
+          'Admin SIPJasa segera menghubungi ' + escapeHtml(wa) + ' untuk proses verifikasi profil.';
+      } catch (err) {
+        console.error('Gagal menyimpan data layanan mitra:', err);
+      }
+    }
+
+    document.getElementById('partnerCoreModal').addEventListener('click', function (event) {
+      if (event.target === this) {
+        closePartnerCoreModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closePartnerCoreModal();
+      }
+    });
+
+    renderPartnerCorePage();
+  </script>
+</body>
+</html>
